@@ -38,13 +38,13 @@ jobs:
       - name: Configure Android SDK
         run: |
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          echo "$ANDROID_HOME/cmdline-tools/16.0/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
 
-          test -x "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager"
+          test -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 
-          yes | "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" --licenses
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
 
-          "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" --install \
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
             "platform-tools" \
             "platforms;android-36" \
             "build-tools;36.0.0"
